@@ -1,51 +1,44 @@
-# 🎬 Movie Finder
+# Movie Finder
 
-A lightweight movie search app built with **HTML, CSS, and JavaScript**. It allows users to search for movies, view results, and access detailed information in a modal.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)
 
----
+## Short description
 
-## 🚀 Features
+A lightweight movie search app built with plain HTML, CSS, and JavaScript. Search a title, browse the results, and open a modal for more details on any movie, using data from the OMDb API.
 
-* Search movies by title
-* Display posters, titles, and release years
-* View detailed movie information
-* Store results using `localStorage`
+## Technologies
 
----
+HTML5, CSS3, JavaScript (Fetch API, localStorage), OMDb API
 
-## 🛠 Tech Stack
+## Features
 
-* HTML5
-* CSS3
-* JavaScript (Fetch API, Local Storage)
+- Search for movies by title
+- Results show each movie's poster, title, and release year
+- Click a result to view detailed information in a modal
+- Search results are stored with localStorage
 
----
+## The process
 
-## 🔌 API Setup
+This project was about consuming an external movie database API and turning its JSON responses into a usable search experience. The two main calls (searching by title and fetching a single movie's details by ID) needed separate handling, since a search returns a list of matches while a details lookup returns one full record for the modal.
 
-This app uses the OMDb API.
+## What I learned
 
-Replace the fetch URLs in `script.js`:
+- Making multiple types of requests to the same API (search vs. detail lookup) and handling their different response shapes
+- Rendering search results as a list and wiring up click handlers to open a details modal
+- Managing an API key as a configuration value kept out of the main logic
+- Caching results locally with localStorage to avoid unnecessary repeat requests
 
-```js
-fetch(`https://www.omdbapi.com/?s=${query}&apikey=YOUR_API_KEY`)
-```
+## How it can be improved
 
-```js
-fetch(`https://www.omdbapi.com/?i=${id}&apikey=YOUR_API_KEY`)
-```
+- Move the API key out of the source file and into an environment variable
+- Add pagination for searches with many results
+- Add a loading indicator while a search is in progress
+- Add graceful handling for movies with missing posters or data
 
-Get your API key from: [https://www.omdbapi.com/](https://www.omdbapi.com/)
+## How to run the project
 
----
-
-## ▶️ Run Locally
-
-```bash
-git clone https://github.com/your-username/movie-finder.git
-cd movie-finder
-```
-
-Open `index.html` in your browser.
-
----
+1. Clone the repo
+2. Get a free API key from OMDb and add it to the fetch URLs in `script.js`
+3. Open `index.html` directly in your browser
